@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<script type="module">
+import {
+    clientInfo,
+    getSSOToken
+} from "https://esm.sh/@seatalk/web-app-sdk";
+
+if (clientInfo.app === "SeaTalk") {
+    getSSOToken({
+        onSuccess: function(token) {
+            document.body.innerHTML = token;
+        },
+        onError: function(error) {
+            document.body.innerHTML = "ERROR";
+            console.error(error);
+        }
+    });
+} else {
+    document.body.innerHTML = "Not in SeaTalk";
+}
+</script>
+
+</body>
+</html>
